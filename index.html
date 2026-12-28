@@ -21,7 +21,7 @@
         <a href="#bulk">Bulk &amp; Custom</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a href="#shop" class="btn btn-small btn-primary nav-cta">Buy Now</a>
+      <a href="#shop" class="btn btn-small btn-primary nav-cta">Order Now</a>
     </div>
   </header>
 
@@ -38,7 +38,7 @@
           favors, or your brand.
         </p>
         <div class="hero-actions">
-          <a href="#shop" class="btn btn-primary">Shop &amp; Buy Now</a>
+          <a href="#shop" class="btn btn-primary">Shop &amp; Order</a>
           <a href="#bulk" class="btn btn-ghost">Get a Bulk Quote</a>
         </div>
         <ul class="hero-badges">
@@ -107,8 +107,9 @@
     <div class="container reveal">
       <h2 class="section-title">Order Standard Openers</h2>
       <p class="section-sub">
-        Pick a pack, add your engraving text, and check out securely.
-        Same design engraved on every opener in a pack.
+        Pick a pack, add your engraving text, and send us your order by email.
+        We'll confirm the details and payment, then get it engraved.
+        Same design on every opener in a pack.
       </p>
 
       <div class="tiers">
@@ -132,7 +133,7 @@
               accept="image/*,.pdf,.svg,.ai,.eps" />
             <div class="uploader-drop" tabindex="0" role="button" aria-label="Upload artwork for this order">
               <span class="uploader-link">+ Add logo / artwork</span>
-              <span class="uploader-hint-sm">optional · sent before checkout</span>
+              <span class="uploader-hint-sm">optional · attach to your email</span>
             </div>
             <ul class="uploader-list" aria-live="polite"></ul>
           </div>
@@ -150,7 +151,7 @@
             data-engrave-target="engrave-single"
             data-upload-target="art-single"
             data-pack="Single Opener">
-            Buy Now
+            Order by Email
           </button>
         </article>
 
@@ -173,7 +174,7 @@
               accept="image/*,.pdf,.svg,.ai,.eps" />
             <div class="uploader-drop" tabindex="0" role="button" aria-label="Upload artwork for this order">
               <span class="uploader-link">+ Add logo / artwork</span>
-              <span class="uploader-hint-sm">optional · sent before checkout</span>
+              <span class="uploader-hint-sm">optional · attach to your email</span>
             </div>
             <ul class="uploader-list" aria-live="polite"></ul>
           </div>
@@ -189,7 +190,7 @@
             data-engrave-target="engrave-5"
             data-upload-target="art-5"
             data-pack="5-Pack">
-            Buy Now
+            Order by Email
           </button>
         </article>
 
@@ -211,7 +212,7 @@
               accept="image/*,.pdf,.svg,.ai,.eps" />
             <div class="uploader-drop" tabindex="0" role="button" aria-label="Upload artwork for this order">
               <span class="uploader-link">+ Add logo / artwork</span>
-              <span class="uploader-hint-sm">optional · sent before checkout</span>
+              <span class="uploader-hint-sm">optional · attach to your email</span>
             </div>
             <ul class="uploader-list" aria-live="polite"></ul>
           </div>
@@ -227,27 +228,19 @@
             data-engrave-target="engrave-10"
             data-upload-target="art-10"
             data-pack="10-Pack">
-            Buy Now
+            Order by Email
           </button>
         </article>
 
       </div>
 
       <p class="shop-note">
-        Adding a logo or artwork? It's sent to us first, then checkout opens —
-        please use the <strong>same name &amp; email</strong> at checkout so we
-        can match your file to your order. Need more than 10 or complex artwork?
+        Clicking <strong>Order by Email</strong> opens your email app with the
+        order pre-filled — just review and send. Adding a logo or artwork?
+        <strong>Attach the file to that email</strong> before sending.
+        Need more than 10 or complex artwork?
         <a href="#bulk">Request a bulk quote →</a>
       </p>
-
-      <!--
-        Hidden form used only to deliver STANDARD-ORDER artwork uploads to you
-        via Formspree before the buyer is sent to Stripe. Uses the SAME
-        Formspree endpoint as the quote form below — replace YOUR_FORM_ID there
-        and here together.
-      -->
-      <form id="orderArtworkForm" action="https://formspree.io/f/YOUR_FORM_ID"
-            method="POST" enctype="multipart/form-data" hidden></form>
     </div>
   </section>
 
@@ -270,18 +263,14 @@
       </div>
 
       <!--
-        ======= FORMSPREE SETUP =======
-        1. Create a free form at https://formspree.io and copy your form's
-           endpoint, which looks like: https://formspree.io/f/abcdwxyz
-        2. Replace YOUR_FORM_ID below in the form's action attribute.
-        3. That's it — no backend needed. Submissions arrive in your email
-           and in your Formspree dashboard.
+        This form opens the customer's email app pre-filled (handled in
+        script.js via a mailto link to ORDER_EMAIL). No backend needed.
+        To switch to automatic delivery later, set a Formspree endpoint
+        and restore the form's action/method — see script.js comments.
       -->
       <form
         class="quote-form"
-        id="quoteForm"
-        action="https://formspree.io/f/YOUR_FORM_ID"
-        method="POST">
+        id="quoteForm">
 
         <div class="form-row">
           <label for="q-name">Name</label>
@@ -339,7 +328,7 @@
         <!-- Optional: sets the subject line of the email Formspree sends you -->
         <input type="hidden" name="_subject" value="New bulk/custom opener quote request" />
 
-        <button type="submit" class="btn btn-primary btn-block">Request a Quote</button>
+        <button type="submit" class="btn btn-primary btn-block">Email My Request</button>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
     </div>

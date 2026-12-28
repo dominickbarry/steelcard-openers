@@ -7,6 +7,13 @@
 (function () {
   "use strict";
 
+  /* =========================================================
+     ORDER EMAIL ADDRESS  ← CHANGE THIS to your real email.
+     All "Order" buttons and the quote form open the customer's
+     email app addressed here, pre-filled with their order.
+     ========================================================= */
+  var ORDER_EMAIL = "orders@steelcardopeners.com";
+
   /* ---------- Footer year ---------- */
   var yearEl = document.getElementById("year");
   if (yearEl) {
@@ -14,133 +21,67 @@
   }
 
   /* =========================================================
-     BUY NOW — Stripe Payment Links
+     ORDER BY EMAIL
      ---------------------------------------------------------
-     Each "Buy Now" button carries:
-       data-stripe-url      -> your Stripe Payment Link URL
-       data-engrave-target  -> the id of its engraving textarea
-
-     HOW IT WORKS:
-     - Clicking a button opens your Stripe Payment Link.
-     - The most reliable way to capture engraving text is to turn
-       on a CUSTOM FIELD inside Stripe itself (see the comments in
-       index.html). That way the text lives with the paid order.
-     - As a convenience, if the shopper typed engraving text here,
-       we also append it to the URL as ?client_reference_id=...
-       so it shows up in your Stripe payment's metadata. (Stripe
-       only accepts letters, numbers, and a few symbols here, so
-       the text is lightly cleaned first.)
+     Each pack's "Order" button builds a mailto: link addressed
+     to ORDER_EMAIL, pre-filled with the pack name and whatever
+     engraving text the customer typed. Their email app opens so
+     they can review and send. No payment is taken here — you
+     reply with payment details once you confirm the order.
      ========================================================= */
-
-  var PLACEHOLDER_MARK = "REPLACE_WITH_YOUR"; // detect un-edited links
-
-  function cleanReference(text) {
-    // Stripe's client_reference_id allows [A-Za-z0-9_-] and is max 200 chars.
-    return text
-      .trim()
-      .replace(/\s+/g, "_")
-      .replace(/[^A-Za-z0-9_-]/g, "")
-      .slice(0, 200);
-  }
-
-  function buildStripeUrl(btn) {
-    var url = btn.getAttribute("data-stripe-url") || "";
-    var targetId = btn.getAttribute("data-engrave-target");
-    if (targetId) {
-      var field = document.getElementById(targetId);
-      if (field && field.value.trim()) {
-        var ref = cleanReference(field.value);
-        if (ref) {
-          url += (url.indexOf("?") === -1 ? "?" : "&") +
-                 "client_reference_id=" + encodeURIComponent(ref);
-        }
-      }
-    }
-    return url;
-  }
-
-  var orderArtworkForm = document.getElementById("orderArtworkForm");
-
-  // Send a standard-order artwork file to Formspree before checkout.
-  // Returns a promise that resolves whether or not the send succeeded
-  // (we never block a paying customer because an upload hiccuped).
-  function sendOrderArtwork(btn, file) {
-    var action = orderArtworkForm ? orderArtworkForm.getAttribute("action") : "";
-    if (!orderArtworkForm || !action || action.indexOf("YOUR_FORM_ID") !== -1) {
-      // Not connected yet: tell the buyer plainly, continue to checkout.
-      alert(
-        "Heads up: file delivery isn't connected yet, so your artwork can't " +
-        "be sent automatically.\n\nYou can still check out — we'll email you " +
-        "to collect the artwork, or use the Custom & Bulk form which accepts files."
-      );
-      return Promise.resolve();
-    }
-    var data = new FormData();
-    data.append("artwork", file);
-    data.append("pack", btn.getAttribute("data-pack") || "Standard order");
-    var engraveId = btn.getAttribute("data-engrave-target");
-    var engraveEl = engraveId && document.getElementById(engraveId);
-    data.append("engraving_details", engraveEl ? engraveEl.value : "");
-    data.append("_subject", "Standard order artwork — " + (btn.getAttribute("data-pack") || ""));
-    return fetch(action, { method: "POST", body: data, headers: { Accept: "application/json" } })
-      .then(function (r) {
-        if (!r.ok) {
-          alert("Your artwork could not be sent automatically, but you can still " +
-                "check out — we'll follow up by email to collect it.");
-        }
-      })
-      .catch(function () {
-        alert("Your artwork could not be sent (network issue), but you can still " +
-              "check out — we'll follow up by email to collect it.");
-      });
-  }
 
   var buyButtons = document.querySelectorAll(".btn-buy");
 
   buyButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var url = btn.getAttribute("data-stripe-url") || "";
+      var pack = btn.getAttribute("data-pack") || "Opener order";
 
-      // Guard: remind the owner if a Payment Link hasn't been pasted in yet.
-      if (!url || url.indexOf(PLACEHOLDER_MARK) !== -1) {
-        alert(
-          "This Buy Now button isn't connected yet.\n\n" +
-          "Paste your Stripe Payment Link into the button's " +
-          "data-stripe-url attribute in index.html."
-        );
-        return;
-      }
+      var engraveId = btn.getAttribute("data-engrave-target");
+      var engraveEl = engraveId && document.getElementById(engraveId);
+      var engraving = engraveEl && engraveEl.value.trim();
 
-      var finalUrl = buildStripeUrl(btn);
-
-      // Is there an artwork file for this pack? If so, send it first.
+      // Did the customer add an artwork file? mailto can't attach it,
+      // so we ask them to attach it to the email that opens.
       var uploadId = btn.getAttribute("data-upload-target");
       var fileInput = uploadId && document.getElementById(uploadId);
       var file = fileInput && fileInput.files && fileInput.files[0];
 
+      var subject = "Order: " + pack;
+      var lines = [
+        "Hi — I'd like to order:",
+        "",
+        "Pack: " + pack,
+        "Engraving text: " + (engraving || "(none provided)"),
+        ""
+      ];
       if (file) {
-        var orig = btn.textContent;
-        btn.disabled = true;
-        btn.textContent = "Sending artwork…";
-        sendOrderArtwork(btn, file).then(function () {
-          btn.disabled = false;
-          btn.textContent = orig;
-          window.location.href = finalUrl;
-        });
-        return;
+        lines.push("** I have artwork to engrave: \"" + file.name +
+                   "\" — please remember to attach it to this email before sending. **");
+        lines.push("");
       }
+      lines.push("My name:");
+      lines.push("Shipping address:");
+      lines.push("Anything else:");
 
-      // No file: straight to checkout.
-      window.location.href = finalUrl;
+      var href = "mailto:" + ORDER_EMAIL +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(lines.join("\n"));
+
+      if (file) {
+        alert("Your email will open now. Please ATTACH your artwork file (" +
+              file.name + ") to it before sending — email links can't attach it automatically.");
+      }
+      window.location.href = href;
     });
   });
 
   /* =========================================================
-     QUOTE FORM — Formspree (AJAX submit, no page reload)
+     QUOTE FORM — opens a pre-filled email (mailto)
      ---------------------------------------------------------
-     Works as a pure static site. Make sure the form's "action"
-     in index.html points at YOUR Formspree endpoint
-     (https://formspree.io/f/your_id).
+     No backend. On submit we gather the fields and open the
+     customer's email app addressed to ORDER_EMAIL. If they
+     attached artwork, we remind them to attach it to the email
+     (email links can't carry the file automatically).
      ========================================================= */
 
   var form = document.getElementById("quoteForm");
@@ -152,53 +93,55 @@
     statusEl.className = "form-status" + (type ? " " + type : "");
   }
 
+  function fieldVal(id) {
+    var el = document.getElementById(id);
+    return el && el.value ? el.value.trim() : "";
+  }
+
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
 
-      var action = form.getAttribute("action") || "";
-
-      // Guard: remind the owner to set their Formspree endpoint.
-      if (action.indexOf("YOUR_FORM_ID") !== -1) {
-        setStatus(
-          "Form not connected yet: paste your Formspree endpoint into the " +
-          "form's action attribute in index.html.",
-          "err"
-        );
+      var name = fieldVal("q-name");
+      var email = fieldVal("q-email");
+      if (!name || !email) {
+        setStatus("Please add your name and email first.", "err");
         return;
       }
 
-      var submitBtn = form.querySelector('button[type="submit"]');
-      if (submitBtn) submitBtn.disabled = true;
-      setStatus("Sending…", null);
+      var fileInput = document.getElementById("q-art-file");
+      var file = fileInput && fileInput.files && fileInput.files[0];
 
-      var data = new FormData(form);
+      var lines = [
+        "Custom / bulk quote request",
+        "",
+        "Name: " + name,
+        "Email: " + email,
+        "Quantity needed: " + (fieldVal("q-qty") || "(not specified)"),
+        "Event / deadline: " + (fieldVal("q-date") || "(none)"),
+        "",
+        "Engraving details / notes:",
+        fieldVal("q-notes") || "(none provided)",
+        "",
+        "Artwork link: " + (fieldVal("q-art") || "(none)")
+      ];
+      if (file) {
+        lines.push("");
+        lines.push("** Artwork file to engrave: \"" + file.name +
+                   "\" — please remember to attach it to this email before sending. **");
+      }
 
-      fetch(action, {
-        method: "POST",
-        body: data,
-        headers: { Accept: "application/json" }
-      })
-        .then(function (response) {
-          if (response.ok) {
-            form.reset();
-            setStatus("Thanks! Your request was sent — we'll be in touch soon.", "ok");
-          } else {
-            return response.json().then(function (json) {
-              var msg =
-                json && json.errors
-                  ? json.errors.map(function (er) { return er.message; }).join(", ")
-                  : "Something went wrong. Please try again.";
-              setStatus(msg, "err");
-            });
-          }
-        })
-        .catch(function () {
-          setStatus("Network error — please check your connection and try again.", "err");
-        })
-        .finally(function () {
-          if (submitBtn) submitBtn.disabled = false;
-        });
+      var href = "mailto:" + ORDER_EMAIL +
+        "?subject=" + encodeURIComponent("Custom / bulk quote request — " + name) +
+        "&body=" + encodeURIComponent(lines.join("\n"));
+
+      if (file) {
+        setStatus("Opening your email… please attach your artwork file (" +
+                  file.name + ") before sending.", "ok");
+      } else {
+        setStatus("Opening your email app to send your request…", "ok");
+      }
+      window.location.href = href;
     });
   }
 
