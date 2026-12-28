@@ -126,21 +126,30 @@
           <textarea id="engrave-single" class="engrave-field" rows="2"
             placeholder="e.g. 'J &amp; M · 06.14.26' or your monogram"></textarea>
 
+          <!-- Optional artwork upload for this pack (sent to you, then checkout). -->
+          <div class="uploader uploader-compact" data-uploader data-input="art-single">
+            <input type="file" id="art-single" class="uploader-input"
+              accept="image/*,.pdf,.svg,.ai,.eps" />
+            <div class="uploader-drop" tabindex="0" role="button" aria-label="Upload artwork for this order">
+              <span class="uploader-link">+ Add logo / artwork</span>
+              <span class="uploader-hint-sm">optional · sent before checkout</span>
+            </div>
+            <ul class="uploader-list" aria-live="polite"></ul>
+          </div>
+
           <!--
             ======= STRIPE PAYMENT LINK (SINGLE) =======
             1. In your Stripe Dashboard, create a Payment Link for this product.
             2. To collect the engraving text through Stripe, turn ON
-               "Custom fields" when creating the link (Stripe Dashboard →
-               Payment Links → your link → Options → Custom fields → Add field),
-               and add a text field labeled "Engraving text". This captures the
-               note inside your Stripe order, which is the most reliable place.
-            3. Paste your Payment Link URL into data-stripe-url below,
-               replacing the placeholder.
+               "Custom fields" and add a text field labeled "Engraving text".
+            3. Paste your Payment Link URL into data-stripe-url below.
           -->
           <button
             class="btn btn-primary btn-buy"
             data-stripe-url="https://buy.stripe.com/REPLACE_WITH_YOUR_SINGLE_LINK"
-            data-engrave-target="engrave-single">
+            data-engrave-target="engrave-single"
+            data-upload-target="art-single"
+            data-pack="Single Opener">
             Buy Now
           </button>
         </article>
@@ -159,15 +168,27 @@
           <textarea id="engrave-5" class="engrave-field" rows="2"
             placeholder="Text to engrave on all 5 openers"></textarea>
 
+          <div class="uploader uploader-compact" data-uploader data-input="art-5">
+            <input type="file" id="art-5" class="uploader-input"
+              accept="image/*,.pdf,.svg,.ai,.eps" />
+            <div class="uploader-drop" tabindex="0" role="button" aria-label="Upload artwork for this order">
+              <span class="uploader-link">+ Add logo / artwork</span>
+              <span class="uploader-hint-sm">optional · sent before checkout</span>
+            </div>
+            <ul class="uploader-list" aria-live="polite"></ul>
+          </div>
+
           <!--
             ======= STRIPE PAYMENT LINK (5-PACK) =======
-            Same steps as above: create a Payment Link, enable a custom text
-            field for "Engraving text", then paste the URL into data-stripe-url.
+            Same steps: create a Payment Link, enable a custom "Engraving text"
+            field, then paste the URL into data-stripe-url.
           -->
           <button
             class="btn btn-primary btn-buy"
             data-stripe-url="https://buy.stripe.com/REPLACE_WITH_YOUR_5PACK_LINK"
-            data-engrave-target="engrave-5">
+            data-engrave-target="engrave-5"
+            data-upload-target="art-5"
+            data-pack="5-Pack">
             Buy Now
           </button>
         </article>
@@ -185,15 +206,27 @@
           <textarea id="engrave-10" class="engrave-field" rows="2"
             placeholder="Text to engrave on all 10 openers"></textarea>
 
+          <div class="uploader uploader-compact" data-uploader data-input="art-10">
+            <input type="file" id="art-10" class="uploader-input"
+              accept="image/*,.pdf,.svg,.ai,.eps" />
+            <div class="uploader-drop" tabindex="0" role="button" aria-label="Upload artwork for this order">
+              <span class="uploader-link">+ Add logo / artwork</span>
+              <span class="uploader-hint-sm">optional · sent before checkout</span>
+            </div>
+            <ul class="uploader-list" aria-live="polite"></ul>
+          </div>
+
           <!--
             ======= STRIPE PAYMENT LINK (10-PACK) =======
-            Same steps: create a Payment Link, enable a custom text field for
-            "Engraving text", then paste the URL into data-stripe-url.
+            Same steps: create a Payment Link, enable a custom "Engraving text"
+            field, then paste the URL into data-stripe-url.
           -->
           <button
             class="btn btn-primary btn-buy"
             data-stripe-url="https://buy.stripe.com/REPLACE_WITH_YOUR_10PACK_LINK"
-            data-engrave-target="engrave-10">
+            data-engrave-target="engrave-10"
+            data-upload-target="art-10"
+            data-pack="10-Pack">
             Buy Now
           </button>
         </article>
@@ -201,9 +234,20 @@
       </div>
 
       <p class="shop-note">
-        Need more than 10, a custom logo, or artwork engraved?
+        Adding a logo or artwork? It's sent to us first, then checkout opens —
+        please use the <strong>same name &amp; email</strong> at checkout so we
+        can match your file to your order. Need more than 10 or complex artwork?
         <a href="#bulk">Request a bulk quote →</a>
       </p>
+
+      <!--
+        Hidden form used only to deliver STANDARD-ORDER artwork uploads to you
+        via Formspree before the buyer is sent to Stripe. Uses the SAME
+        Formspree endpoint as the quote form below — replace YOUR_FORM_ID there
+        and here together.
+      -->
+      <form id="orderArtworkForm" action="https://formspree.io/f/YOUR_FORM_ID"
+            method="POST" enctype="multipart/form-data" hidden></form>
     </div>
   </section>
 
@@ -267,9 +311,29 @@
         </div>
 
         <div class="form-row">
-          <label for="q-art">Artwork note or link</label>
+          <label for="q-art-file">Upload your logo or artwork</label>
+          <!-- Drag-and-drop uploader. The hidden <input type="file"> is what
+               Formspree actually attaches; the drop zone is the pretty UI. -->
+          <div class="uploader" data-uploader data-input="q-art-file">
+            <input type="file" id="q-art-file" name="artwork" class="uploader-input"
+              accept="image/*,.pdf,.svg,.ai,.eps" multiple />
+            <div class="uploader-drop" tabindex="0" role="button"
+                 aria-label="Upload artwork: drag files here or click to browse">
+              <svg class="uploader-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 16V4m0 0L7 9m5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <p class="uploader-text"><strong>Drag &amp; drop</strong> your file here, or <span class="uploader-link">browse</span></p>
+              <p class="uploader-hint">Vector files (SVG, PDF, AI, EPS) engrave best. High-res PNG/JPG also fine. Up to 10&nbsp;MB.</p>
+            </div>
+            <ul class="uploader-list" aria-live="polite"></ul>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="q-art">Or paste an artwork link (optional)</label>
           <input type="text" id="q-art" name="artwork_link"
-            placeholder="Link to your logo/artwork (Drive, Dropbox, etc.) or a short note" />
+            placeholder="Link to your logo/artwork (Drive, Dropbox, etc.)" />
         </div>
 
         <!-- Optional: sets the subject line of the email Formspree sends you -->

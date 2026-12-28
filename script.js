@@ -43,6 +43,58 @@
       .slice(0, 200);
   }
 
+  function buildStripeUrl(btn) {
+    var url = btn.getAttribute("data-stripe-url") || "";
+    var targetId = btn.getAttribute("data-engrave-target");
+    if (targetId) {
+      var field = document.getElementById(targetId);
+      if (field && field.value.trim()) {
+        var ref = cleanReference(field.value);
+        if (ref) {
+          url += (url.indexOf("?") === -1 ? "?" : "&") +
+                 "client_reference_id=" + encodeURIComponent(ref);
+        }
+      }
+    }
+    return url;
+  }
+
+  var orderArtworkForm = document.getElementById("orderArtworkForm");
+
+  // Send a standard-order artwork file to Formspree before checkout.
+  // Returns a promise that resolves whether or not the send succeeded
+  // (we never block a paying customer because an upload hiccuped).
+  function sendOrderArtwork(btn, file) {
+    var action = orderArtworkForm ? orderArtworkForm.getAttribute("action") : "";
+    if (!orderArtworkForm || !action || action.indexOf("YOUR_FORM_ID") !== -1) {
+      // Not connected yet: tell the buyer plainly, continue to checkout.
+      alert(
+        "Heads up: file delivery isn't connected yet, so your artwork can't " +
+        "be sent automatically.\n\nYou can still check out — we'll email you " +
+        "to collect the artwork, or use the Custom & Bulk form which accepts files."
+      );
+      return Promise.resolve();
+    }
+    var data = new FormData();
+    data.append("artwork", file);
+    data.append("pack", btn.getAttribute("data-pack") || "Standard order");
+    var engraveId = btn.getAttribute("data-engrave-target");
+    var engraveEl = engraveId && document.getElementById(engraveId);
+    data.append("engraving_details", engraveEl ? engraveEl.value : "");
+    data.append("_subject", "Standard order artwork — " + (btn.getAttribute("data-pack") || ""));
+    return fetch(action, { method: "POST", body: data, headers: { Accept: "application/json" } })
+      .then(function (r) {
+        if (!r.ok) {
+          alert("Your artwork could not be sent automatically, but you can still " +
+                "check out — we'll follow up by email to collect it.");
+        }
+      })
+      .catch(function () {
+        alert("Your artwork could not be sent (network issue), but you can still " +
+              "check out — we'll follow up by email to collect it.");
+      });
+  }
+
   var buyButtons = document.querySelectorAll(".btn-buy");
 
   buyButtons.forEach(function (btn) {
@@ -59,22 +111,26 @@
         return;
       }
 
-      // Attach the typed engraving note (optional convenience).
-      var targetId = btn.getAttribute("data-engrave-target");
-      var finalUrl = url;
+      var finalUrl = buildStripeUrl(btn);
 
-      if (targetId) {
-        var field = document.getElementById(targetId);
-        if (field && field.value.trim()) {
-          var ref = cleanReference(field.value);
-          if (ref) {
-            finalUrl += (url.indexOf("?") === -1 ? "?" : "&") +
-                        "client_reference_id=" + encodeURIComponent(ref);
-          }
-        }
+      // Is there an artwork file for this pack? If so, send it first.
+      var uploadId = btn.getAttribute("data-upload-target");
+      var fileInput = uploadId && document.getElementById(uploadId);
+      var file = fileInput && fileInput.files && fileInput.files[0];
+
+      if (file) {
+        var orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Sending artwork…";
+        sendOrderArtwork(btn, file).then(function () {
+          btn.disabled = false;
+          btn.textContent = orig;
+          window.location.href = finalUrl;
+        });
+        return;
       }
 
-      // Open Stripe checkout.
+      // No file: straight to checkout.
       window.location.href = finalUrl;
     });
   });
@@ -176,4 +232,135 @@
     );
     revealEls.forEach(function (el) { observer.observe(el); });
   }
+
+  /* =========================================================
+     DRAG & DROP UPLOADER
+     ---------------------------------------------------------
+     Enhances any [data-uploader] block: drag/drop or click to
+     pick a file, shows a preview + name + size, lets you remove
+     it. The real <input type="file"> inside keeps the selection,
+     so the quote form submits it to Formspree normally, and the
+     Buy flow reads it from the same input.
+     ========================================================= */
+
+  var MAX_BYTES = 10 * 1024 * 1024; // 10 MB
+
+  function humanSize(n) {
+    if (n < 1024) return n + " B";
+    if (n < 1024 * 1024) return (n / 1024).toFixed(0) + " KB";
+    return (n / (1024 * 1024)).toFixed(1) + " MB";
+  }
+
+  function initUploader(wrap) {
+    var input = wrap.querySelector(".uploader-input");
+    var drop = wrap.querySelector(".uploader-drop");
+    var list = wrap.querySelector(".uploader-list");
+    if (!input || !drop || !list) return;
+
+    function clearError() {
+      var e = wrap.querySelector(".uploader-error");
+      if (e) e.remove();
+    }
+    function showError(msg) {
+      clearError();
+      var p = document.createElement("p");
+      p.className = "uploader-error";
+      p.textContent = msg;
+      list.parentNode.insertBefore(p, list.nextSibling);
+    }
+
+    function render() {
+      list.innerHTML = "";
+      clearError();
+      var files = input.files ? Array.prototype.slice.call(input.files) : [];
+      files.forEach(function (file) {
+        var li = document.createElement("li");
+        li.className = "uploader-file";
+
+        var isImg = /^image\//.test(file.type) && !/svg/.test(file.type);
+        if (isImg) {
+          var img = document.createElement("img");
+          img.className = "uploader-thumb";
+          img.alt = "";
+          var reader = new FileReader();
+          reader.onload = function (e) { img.src = e.target.result; };
+          reader.readAsDataURL(file);
+          li.appendChild(img);
+        } else {
+          var box = document.createElement("span");
+          box.className = "uploader-thumb is-doc";
+          var ext = (file.name.split(".").pop() || "FILE").toUpperCase();
+          box.textContent = ext.slice(0, 4);
+          li.appendChild(box);
+        }
+
+        var meta = document.createElement("div");
+        meta.className = "uploader-meta";
+        var nm = document.createElement("div");
+        nm.className = "uploader-name";
+        nm.textContent = file.name;
+        var sz = document.createElement("div");
+        sz.className = "uploader-size";
+        sz.textContent = humanSize(file.size);
+        meta.appendChild(nm);
+        meta.appendChild(sz);
+        li.appendChild(meta);
+
+        var rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "uploader-remove";
+        rm.setAttribute("aria-label", "Remove " + file.name);
+        rm.innerHTML = "&times;";
+        rm.addEventListener("click", function () {
+          input.value = "";
+          render();
+        });
+        li.appendChild(rm);
+
+        list.appendChild(li);
+      });
+    }
+
+    function accept(fileList) {
+      if (!fileList || !fileList.length) return;
+      // Validate size (and count if single-file input).
+      var tooBig = Array.prototype.filter.call(fileList, function (f) { return f.size > MAX_BYTES; });
+      if (tooBig.length) {
+        showError("That file is larger than 10 MB. Please upload a smaller file or send a link instead.");
+        return;
+      }
+      // Assign dropped files to the input via DataTransfer so the form submits them.
+      if (window.DataTransfer && input) {
+        try {
+          var dt = new DataTransfer();
+          var limit = input.multiple ? fileList.length : 1;
+          for (var i = 0; i < fileList.length && i < limit; i++) dt.items.add(fileList[i]);
+          input.files = dt.files;
+        } catch (err) {
+          // Older browsers: can't programmatically set files from a drop.
+          showError("Your browser blocked drag-and-drop here — click to browse instead.");
+          return;
+        }
+      }
+      render();
+    }
+
+    drop.addEventListener("click", function () { input.click(); });
+    drop.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); }
+    });
+    input.addEventListener("change", function () { render(); });
+
+    ["dragenter", "dragover"].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); wrap.classList.add("is-dragover"); });
+    });
+    ["dragleave", "dragend", "drop"].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); wrap.classList.remove("is-dragover"); });
+    });
+    drop.addEventListener("drop", function (e) {
+      if (e.dataTransfer && e.dataTransfer.files) accept(e.dataTransfer.files);
+    });
+  }
+
+  document.querySelectorAll("[data-uploader]").forEach(initUploader);
 })();
