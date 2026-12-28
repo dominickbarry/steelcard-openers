@@ -65,65 +65,78 @@
   <section class="showcase" aria-label="Product examples">
     <div class="container reveal">
       <h2 class="section-title">See the Engraving</h2>
-      <p class="section-sub">High-contrast permanent marks on black brushed steel — logos, names, dates, and monograms.</p>
-      <!-- Shared card shape (portrait, top cutout) reused by every gallery tile -->
+      <p class="section-sub">The same wallet-sized opener, shown with four different engraving designs — logos, names, dates, and monograms.</p>
+
+      <!-- Shared opener-card shape: matte-black credit-card opener with the
+           bottle-cap cutout at the top. Reused by every gallery tile; each tile
+           draws a different engraving design on the face below the cutout. -->
       <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
-          <clipPath id="galCapHole">
-            <path d="M46 70 C46 58 62 56 66 66 C70 76 86 76 90 68 C92 63 95 62 98 62
-                     L115 62 C118 62 121 63 123 68 C127 76 143 76 147 66
-                     C151 56 167 58 167 70 C167 82 158 88 150 90 C140 92 128 92 122 96
-                     C118 99 118 104 112 104 L101 104 C95 104 95 99 91 96
-                     C85 92 73 92 63 90 C55 88 46 82 46 70 Z"/>
+          <clipPath id="capCutout" clipPathUnits="userSpaceOnUse">
+            <path d="M70 58 C70 46 86 44 92 54 C98 66 128 66 134 56 C138 50 143 48 150 48
+                     C157 48 162 50 166 56 C172 66 202 66 208 54 C214 44 230 46 230 58
+                     C230 76 214 86 198 90 C182 94 168 94 158 100 C152 104 148 104 142 100
+                     C132 94 118 94 102 90 C86 86 70 76 70 58 Z"/>
           </clipPath>
         </defs>
       </svg>
 
       <div class="gallery">
-        <!-- Each tile is a code-drawn example of the black card with a
-             different engraving style. Swap any tile for a real photo:
-             <figure class="gallery-item"><img src="images/example-1.jpg" alt="..."></figure> -->
+        <!-- Each tile = the opener card + a different engraving design.
+             Swap any tile for a real photo:
+             <figure class="gallery-item"><img src="images/your-photo.jpg" alt="..."></figure> -->
 
-        <!-- Real engraved example: Stephens Green logo -->
+        <!-- Business logo -->
         <figure class="gallery-item">
-          <img class="gallery-card" src="images/card-stephens-green.png"
-               alt="Stephens Green logo engraved on a black stainless opener card"
-               width="1000" height="1588" />
+          <svg class="opener-tile" viewBox="0 0 300 472" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Opener engraved with a business logo">
+            <rect x="4" y="4" width="292" height="464" rx="26" fill="#17191c"/>
+            <rect x="4" y="4" width="292" height="464" rx="26" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="2"/>
+            <rect width="300" height="472" fill="#cfd4da" clip-path="url(#capCutout)"/>
+            <circle cx="150" cy="250" r="46" fill="none" stroke="#e7eaee" stroke-width="2.5"/>
+            <path d="M129 268 L150 222 L171 268 Z" fill="none" stroke="#e7eaee" stroke-width="2.5" stroke-linejoin="round"/>
+            <line x1="150" y1="222" x2="150" y2="268" stroke="#e7eaee" stroke-width="2.5"/>
+            <text class="d-brand" x="150" y="338" text-anchor="middle">STEPHENS GREEN</text>
+            <text class="d-sub"   x="150" y="362" text-anchor="middle">EST. 2021</text>
+          </svg>
           <figcaption>Business logo</figcaption>
         </figure>
 
         <!-- Groomsmen gift -->
         <figure class="gallery-item">
-          <svg class="gallery-card" viewBox="0 0 213 335" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Groomsmen gift engraving example on a black card">
-            <rect x="2" y="2" width="209" height="331" rx="18" fill="#17191c" stroke="#000"/>
-            <rect x="2" y="2" width="209" height="331" rx="18" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1.5"/>
-            <g clip-path="url(#galCapHole)"><rect x="40" y="52" width="140" height="60" fill="#cfd4da"/><rect x="40" y="52" width="140" height="16" fill="#eef1f3"/></g>
-            <text class="g-bold"  x="106.5" y="212" text-anchor="middle">BEST MAN</text>
-            <text class="g-small" x="106.5" y="240" text-anchor="middle">Thanks, brother</text>
+          <svg class="opener-tile" viewBox="0 0 300 472" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Opener engraved as a groomsmen gift">
+            <rect x="4" y="4" width="292" height="464" rx="26" fill="#17191c"/>
+            <rect x="4" y="4" width="292" height="464" rx="26" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="2"/>
+            <rect width="300" height="472" fill="#cfd4da" clip-path="url(#capCutout)"/>
+            <line x1="84" y1="238" x2="216" y2="238" stroke="#9aa2ad" stroke-width="1.5"/>
+            <text class="d-bold"   x="150" y="288" text-anchor="middle">BEST MAN</text>
+            <text class="d-script" x="150" y="328" text-anchor="middle">Thanks, brother</text>
+            <line x1="84" y1="356" x2="216" y2="356" stroke="#9aa2ad" stroke-width="1.5"/>
           </svg>
           <figcaption>Groomsmen gift</figcaption>
         </figure>
 
-        <!-- Wedding favor (drawn example) -->
+        <!-- Wedding favor -->
         <figure class="gallery-item">
-          <svg class="gallery-card" viewBox="0 0 213 335" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wedding favor engraving example on a black card">
-            <rect x="2" y="2" width="209" height="331" rx="18" fill="#17191c" stroke="#000"/>
-            <rect x="2" y="2" width="209" height="331" rx="18" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1.5"/>
-            <g clip-path="url(#galCapHole)"><rect x="40" y="52" width="140" height="60" fill="#cfd4da"/><rect x="40" y="52" width="140" height="16" fill="#eef1f3"/></g>
-            <text class="g-script" x="106.5" y="210" text-anchor="middle">Jordan &amp; Mia</text>
-            <text class="g-small"  x="106.5" y="238" text-anchor="middle">06 · 14 · 2026</text>
+          <svg class="opener-tile" viewBox="0 0 300 472" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Opener engraved as a wedding favor">
+            <rect x="4" y="4" width="292" height="464" rx="26" fill="#17191c"/>
+            <rect x="4" y="4" width="292" height="464" rx="26" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="2"/>
+            <rect width="300" height="472" fill="#cfd4da" clip-path="url(#capCutout)"/>
+            <text class="d-script-lg" x="150" y="286" text-anchor="middle">Jordan &amp; Mia</text>
+            <line x1="112" y1="312" x2="188" y2="312" stroke="#9aa2ad" stroke-width="1.5"/>
+            <text class="d-date" x="150" y="346" text-anchor="middle">06 · 14 · 2026</text>
           </svg>
           <figcaption>Wedding favor</figcaption>
         </figure>
 
         <!-- Monogram -->
         <figure class="gallery-item">
-          <svg class="gallery-card" viewBox="0 0 213 335" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monogram engraving example on a black card">
-            <rect x="2" y="2" width="209" height="331" rx="18" fill="#17191c" stroke="#000"/>
-            <rect x="2" y="2" width="209" height="331" rx="18" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1.5"/>
-            <g clip-path="url(#galCapHole)"><rect x="40" y="52" width="140" height="60" fill="#cfd4da"/><rect x="40" y="52" width="140" height="16" fill="#eef1f3"/></g>
-            <circle cx="106.5" cy="210" r="38" fill="none" stroke="#cfd4da" stroke-width="2"/>
-            <text class="g-mono" x="106.5" y="224" text-anchor="middle">DB</text>
+          <svg class="opener-tile" viewBox="0 0 300 472" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Opener engraved with a monogram">
+            <rect x="4" y="4" width="292" height="464" rx="26" fill="#17191c"/>
+            <rect x="4" y="4" width="292" height="464" rx="26" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="2"/>
+            <rect width="300" height="472" fill="#cfd4da" clip-path="url(#capCutout)"/>
+            <circle cx="150" cy="300" r="56" fill="none" stroke="#e7eaee" stroke-width="2"/>
+            <circle cx="150" cy="300" r="48" fill="none" stroke="rgba(231,234,238,0.4)" stroke-width="1"/>
+            <text class="d-mono" x="150" y="320" text-anchor="middle">DB</text>
           </svg>
           <figcaption>Monogram</figcaption>
         </figure>
