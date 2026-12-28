@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untapped — Custom Laser-Engraved Bottle Openers</title>
+  <meta name="description" content="Black brushed stainless steel credit-card-sized bottle openers with custom high-contrast laser engraving. Perfect for weddings, groomsmen gifts, party favors, and business branding." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ HEADER / NAV ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">Un<span class="logo-accent">tapped</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#shop">Shop</a>
+        <a href="#bulk">Bulk &amp; Custom</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#shop" class="btn btn-small btn-primary nav-cta">Buy Now</a>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Permanent · High-Contrast · Wallet-Sized</p>
+        <h1>Custom Laser-Engraved<br />Bottle Openers</h1>
+        <p class="hero-sub">
+          Black brushed stainless steel, sized like a credit card
+          (3.35" × 2.13") so it slips right into any wallet. Engrave your
+          text, monogram, or logo for weddings, groomsmen gifts, party
+          favors, or your brand.
+        </p>
+        <div class="hero-actions">
+          <a href="#shop" class="btn btn-primary">Shop &amp; Buy Now</a>
+          <a href="#bulk" class="btn btn-ghost">Get a Bulk Quote</a>
+        </div>
+        <ul class="hero-badges">
+          <li>Rust-resistant steel</li>
+          <li>Fits standard wallets</li>
+          <li>Custom engraving</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <!-- Real product photo: blank matte-black stainless opener card.
+             Rendered from your SVG. Swap for another image any time. -->
+        <div class="product-mock">
+          <img class="opener-card" src="images/card-blank.png"
+               alt="Blank matte black credit-card-sized stainless steel bottle opener"
+               width="1000" height="1588" />
+          <p class="placeholder-note">Your text, monogram, or logo is engraved on the open face below the opener</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCT SHOWCASE / GALLERY ============ -->
+  <section class="showcase" aria-label="Product examples">
+    <div class="container reveal">
+      <h2 class="section-title">See the Engraving</h2>
+      <p class="section-sub">High-contrast permanent marks on black brushed steel — logos, names, dates, and monograms.</p>
+      <!-- Shared card shape (portrait, top cutout) reused by every gallery tile -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <clipPath id="galCapHole">
+            <path d="M46 70 C46 58 62 56 66 66 C70 76 86 76 90 68 C92 63 95 62 98 62
+                     L115 62 C118 62 121 63 123 68 C127 76 143 76 147 66
+                     C151 56 167 58 167 70 C167 82 158 88 150 90 C140 92 128 92 122 96
+                     C118 99 118 104 112 104 L101 104 C95 104 95 99 91 96
+                     C85 92 73 92 63 90 C55 88 46 82 46 70 Z"/>
+          </clipPath>
+        </defs>
+      </svg>
+
+      <div class="gallery">
+        <!-- Each tile is a code-drawn example of the black card with a
+             different engraving style. Swap any tile for a real photo:
+             <figure class="gallery-item"><img src="images/example-1.jpg" alt="..."></figure> -->
+
+        <!-- Real engraved example: Stephens Green logo -->
+        <figure class="gallery-item">
+          <img class="gallery-card" src="images/card-stephens-green.png"
+               alt="Stephens Green logo engraved on a black stainless opener card"
+               width="1000" height="1588" />
+          <figcaption>Business logo</figcaption>
+        </figure>
+
+        <!-- Groomsmen gift -->
+        <figure class="gallery-item">
+          <svg class="gallery-card" viewBox="0 0 213 335" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Groomsmen gift engraving example on a black card">
+            <rect x="2" y="2" width="209" height="331" rx="18" fill="#17191c" stroke="#000"/>
+            <rect x="2" y="2" width="209" height="331" rx="18" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1.5"/>
+            <g clip-path="url(#galCapHole)"><rect x="40" y="52" width="140" height="60" fill="#cfd4da"/><rect x="40" y="52" width="140" height="16" fill="#eef1f3"/></g>
+            <text class="g-bold"  x="106.5" y="212" text-anchor="middle">BEST MAN</text>
+            <text class="g-small" x="106.5" y="240" text-anchor="middle">Thanks, brother</text>
+          </svg>
+          <figcaption>Groomsmen gift</figcaption>
+        </figure>
+
+        <!-- Wedding favor (drawn example) -->
+        <figure class="gallery-item">
+          <svg class="gallery-card" viewBox="0 0 213 335" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wedding favor engraving example on a black card">
+            <rect x="2" y="2" width="209" height="331" rx="18" fill="#17191c" stroke="#000"/>
+            <rect x="2" y="2" width="209" height="331" rx="18" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1.5"/>
+            <g clip-path="url(#galCapHole)"><rect x="40" y="52" width="140" height="60" fill="#cfd4da"/><rect x="40" y="52" width="140" height="16" fill="#eef1f3"/></g>
+            <text class="g-script" x="106.5" y="210" text-anchor="middle">Jordan &amp; Mia</text>
+            <text class="g-small"  x="106.5" y="238" text-anchor="middle">06 · 14 · 2026</text>
+          </svg>
+          <figcaption>Wedding favor</figcaption>
+        </figure>
+
+        <!-- Monogram -->
+        <figure class="gallery-item">
+          <svg class="gallery-card" viewBox="0 0 213 335" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monogram engraving example on a black card">
+            <rect x="2" y="2" width="209" height="331" rx="18" fill="#17191c" stroke="#000"/>
+            <rect x="2" y="2" width="209" height="331" rx="18" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1.5"/>
+            <g clip-path="url(#galCapHole)"><rect x="40" y="52" width="140" height="60" fill="#cfd4da"/><rect x="40" y="52" width="140" height="16" fill="#eef1f3"/></g>
+            <circle cx="106.5" cy="210" r="38" fill="none" stroke="#cfd4da" stroke-width="2"/>
+            <text class="g-mono" x="106.5" y="224" text-anchor="middle">DB</text>
+          </svg>
+          <figcaption>Monogram</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHOP / PRICING TIERS ============ -->
+  <section class="shop" id="shop">
+    <div class="container reveal">
+      <h2 class="section-title">Order Standard Openers</h2>
+      <p class="section-sub">
+        Pick a pack, add your engraving text, and check out securely.
+        Same design engraved on every opener in a pack.
+      </p>
+
+      <div class="tiers">
+
+        <!-- ---------- SINGLE ---------- -->
+        <article class="tier">
+          <h3>Single Opener</h3>
+          <p class="price">$14<span>.99</span></p>
+          <ul class="tier-features">
+            <li>1 engraved opener</li>
+            <li>One line of text or monogram</li>
+            <li>Great as a try-it gift</li>
+          </ul>
+          <label class="engrave-label" for="engrave-single">Engraving text / notes</label>
+          <textarea id="engrave-single" class="engrave-field" rows="2"
+            placeholder="e.g. 'J &amp; M · 06.14.26' or your monogram"></textarea>
+
+          <!--
+            ======= STRIPE PAYMENT LINK (SINGLE) =======
+            1. In your Stripe Dashboard, create a Payment Link for this product.
+            2. To collect the engraving text through Stripe, turn ON
+               "Custom fields" when creating the link (Stripe Dashboard →
+               Payment Links → your link → Options → Custom fields → Add field),
+               and add a text field labeled "Engraving text". This captures the
+               note inside your Stripe order, which is the most reliable place.
+            3. Paste your Payment Link URL into data-stripe-url below,
+               replacing the placeholder.
+          -->
+          <button
+            class="btn btn-primary btn-buy"
+            data-stripe-url="https://buy.stripe.com/REPLACE_WITH_YOUR_SINGLE_LINK"
+            data-engrave-target="engrave-single">
+            Buy Now
+          </button>
+        </article>
+
+        <!-- ---------- 5-PACK ---------- -->
+        <article class="tier tier-featured">
+          <span class="tier-flag">Most Popular</span>
+          <h3>5-Pack</h3>
+          <p class="price">$59<span>.99</span></p>
+          <ul class="tier-features">
+            <li>5 engraved openers</li>
+            <li>Same design on all 5</li>
+            <li>$12 each — save 20%</li>
+          </ul>
+          <label class="engrave-label" for="engrave-5">Engraving text / notes</label>
+          <textarea id="engrave-5" class="engrave-field" rows="2"
+            placeholder="Text to engrave on all 5 openers"></textarea>
+
+          <!--
+            ======= STRIPE PAYMENT LINK (5-PACK) =======
+            Same steps as above: create a Payment Link, enable a custom text
+            field for "Engraving text", then paste the URL into data-stripe-url.
+          -->
+          <button
+            class="btn btn-primary btn-buy"
+            data-stripe-url="https://buy.stripe.com/REPLACE_WITH_YOUR_5PACK_LINK"
+            data-engrave-target="engrave-5">
+            Buy Now
+          </button>
+        </article>
+
+        <!-- ---------- 10-PACK ---------- -->
+        <article class="tier">
+          <h3>10-Pack</h3>
+          <p class="price">$99<span>.99</span></p>
+          <ul class="tier-features">
+            <li>10 engraved openers</li>
+            <li>Same design on all 10</li>
+            <li>$10 each — save 33%</li>
+          </ul>
+          <label class="engrave-label" for="engrave-10">Engraving text / notes</label>
+          <textarea id="engrave-10" class="engrave-field" rows="2"
+            placeholder="Text to engrave on all 10 openers"></textarea>
+
+          <!--
+            ======= STRIPE PAYMENT LINK (10-PACK) =======
+            Same steps: create a Payment Link, enable a custom text field for
+            "Engraving text", then paste the URL into data-stripe-url.
+          -->
+          <button
+            class="btn btn-primary btn-buy"
+            data-stripe-url="https://buy.stripe.com/REPLACE_WITH_YOUR_10PACK_LINK"
+            data-engrave-target="engrave-10">
+            Buy Now
+          </button>
+        </article>
+
+      </div>
+
+      <p class="shop-note">
+        Need more than 10, a custom logo, or artwork engraved?
+        <a href="#bulk">Request a bulk quote →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ BULK / CUSTOM QUOTE FORM ============ -->
+  <section class="bulk" id="bulk">
+    <div class="container bulk-inner reveal">
+      <div class="bulk-copy">
+        <h2 class="section-title">Custom &amp; Bulk Orders</h2>
+        <p class="section-sub">
+          Ordering 25+ for a wedding, event, or your business, or need a
+          custom logo or artwork engraved? Tell us what you need and we'll
+          send a quote.
+        </p>
+        <ul class="bulk-points">
+          <li>Weddings &amp; party favors</li>
+          <li>Groomsmen &amp; bridesmaid gifts</li>
+          <li>Corporate gifts &amp; branding</li>
+          <li>Custom logos &amp; vector artwork</li>
+        </ul>
+      </div>
+
+      <!--
+        ======= FORMSPREE SETUP =======
+        1. Create a free form at https://formspree.io and copy your form's
+           endpoint, which looks like: https://formspree.io/f/abcdwxyz
+        2. Replace YOUR_FORM_ID below in the form's action attribute.
+        3. That's it — no backend needed. Submissions arrive in your email
+           and in your Formspree dashboard.
+      -->
+      <form
+        class="quote-form"
+        id="quoteForm"
+        action="https://formspree.io/f/YOUR_FORM_ID"
+        method="POST">
+
+        <div class="form-row">
+          <label for="q-name">Name</label>
+          <input type="text" id="q-name" name="name" required />
+        </div>
+
+        <div class="form-row">
+          <label for="q-email">Email</label>
+          <input type="email" id="q-email" name="email" required />
+        </div>
+
+        <div class="form-row form-row-split">
+          <div>
+            <label for="q-qty">Quantity needed</label>
+            <input type="number" id="q-qty" name="quantity" min="1" placeholder="e.g. 50" required />
+          </div>
+          <div>
+            <label for="q-date">Event / deadline date</label>
+            <input type="date" id="q-date" name="event_deadline" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="q-notes">Engraving details / notes</label>
+          <textarea id="q-notes" name="engraving_details" rows="4"
+            placeholder="Describe the text, logo, layout, or any special requests."></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="q-art">Artwork note or link</label>
+          <input type="text" id="q-art" name="artwork_link"
+            placeholder="Link to your logo/artwork (Drive, Dropbox, etc.) or a short note" />
+        </div>
+
+        <!-- Optional: sets the subject line of the email Formspree sends you -->
+        <input type="hidden" name="_subject" value="New bulk/custom opener quote request" />
+
+        <button type="submit" class="btn btn-primary btn-block">Request a Quote</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FAQ & SPECS ============ -->
+  <section class="faq" id="faq">
+    <div class="container reveal">
+      <h2 class="section-title">FAQ &amp; Specs</h2>
+
+      <div class="specs">
+        <div class="spec"><span class="spec-k">Size</span><span class="spec-v">3.35" × 2.13" (8.5 × 5.4 cm)</span></div>
+        <div class="spec"><span class="spec-k">Material</span><span class="spec-v">Black brushed stainless steel</span></div>
+        <div class="spec"><span class="spec-k">Finish</span><span class="spec-v">Rust-resistant, wallet-friendly</span></div>
+        <div class="spec"><span class="spec-k">Engraving</span><span class="spec-v">Permanent, high-contrast laser</span></div>
+      </div>
+
+      <div class="faq-list">
+        <details>
+          <summary>What size is the bottle opener?</summary>
+          <p>It's credit-card sized — 3.35" × 2.13" (8.5 × 5.4 cm) — so it fits in any standard wallet or card slot.</p>
+        </details>
+        <details>
+          <summary>What material is it made from?</summary>
+          <p>Black brushed stainless steel. It's durable, rust-resistant, and the brushed finish keeps fingerprints and scratches low-profile.</p>
+        </details>
+        <details>
+          <summary>How does the engraving hold up?</summary>
+          <p>We use high-contrast permanent laser engraving. It won't rub off, fade, or wash away — the mark is cut into the steel itself.</p>
+        </details>
+        <details>
+          <summary>What's the turnaround time?</summary>
+          <p>Standard packs typically ship within 3–5 business days. Bulk and custom-artwork orders vary by quantity and complexity — we'll confirm a timeline in your quote.</p>
+        </details>
+        <details>
+          <summary>What artwork files work best?</summary>
+          <p>For logos and custom art, vector files (SVG, EPS, AI) give the cleanest results. If you only have a raster image, send a high-resolution PNG with high contrast and a transparent or plain background. Simple, bold, high-contrast designs engrave best on the brushed steel.</p>
+        </details>
+        <details>
+          <summary>Can I put a logo on the standard packs?</summary>
+          <p>The standard packs are set up for text and monograms. For logos or custom artwork, use the <a href="#bulk">bulk &amp; custom quote form</a> so we can review your art first.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="logo">Un<span class="logo-accent">tapped</span></p>
+      <p class="footer-note">Custom laser-engraved stainless steel bottle openers. Built as a static site — easy to deploy anywhere.</p>
+      <p class="footer-copy">&copy; <span id="year"></span> Untapped. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
