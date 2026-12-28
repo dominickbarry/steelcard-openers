@@ -8,11 +8,12 @@
   "use strict";
 
   /* =========================================================
-     ORDER EMAIL ADDRESS  ← CHANGE THIS to your real email.
-     All "Order" buttons and the quote form open the customer's
-     email app addressed here, pre-filled with their order.
+     FORMSPREE ENDPOINT  ← your form's URL.
+     Orders and quote requests POST here silently; Formspree
+     emails the details to the inbox set on your Formspree form.
+     The customer never sees an email app — just a thank-you.
      ========================================================= */
-  var ORDER_EMAIL = "orders@steelcardopeners.com";
+  var FORMSPREE_URL = "https://formspree.io/f/xvkrlrba";
 
   /* ---------- Footer year ---------- */
   var yearEl = document.getElementById("year");
@@ -21,67 +22,77 @@
   }
 
   /* =========================================================
-     ORDER BY EMAIL
+     PLACE ORDER — posts the order to Formspree (silent)
      ---------------------------------------------------------
-     Each pack's "Order" button builds a mailto: link addressed
-     to ORDER_EMAIL, pre-filled with the pack name and whatever
-     engraving text the customer typed. Their email app opens so
-     they can review and send. No payment is taken here — you
-     reply with payment details once you confirm the order.
+     Each pack's button gathers the pack, engraving text, and
+     any uploaded artwork, then POSTs to Formspree. The customer
+     sees a thank-you; Formspree emails you the details. No
+     payment is taken here — you reply to arrange payment.
      ========================================================= */
+
+  function flashButton(btn, msg, isError) {
+    var orig = btn.getAttribute("data-label") || btn.textContent;
+    if (!btn.getAttribute("data-label")) btn.setAttribute("data-label", orig);
+    btn.textContent = msg;
+    btn.classList.toggle("btn-ok", !isError);
+    if (isError) btn.classList.add("btn-err");
+    setTimeout(function () {
+      btn.textContent = btn.getAttribute("data-label");
+      btn.classList.remove("btn-ok", "btn-err");
+      btn.disabled = false;
+    }, isError ? 4000 : 4000);
+  }
 
   var buyButtons = document.querySelectorAll(".btn-buy");
 
   buyButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
       var pack = btn.getAttribute("data-pack") || "Opener order";
-
       var engraveId = btn.getAttribute("data-engrave-target");
       var engraveEl = engraveId && document.getElementById(engraveId);
-      var engraving = engraveEl && engraveEl.value.trim();
+      var engraving = engraveEl ? engraveEl.value.trim() : "";
 
-      // Did the customer add an artwork file? mailto can't attach it,
-      // so we ask them to attach it to the email that opens.
       var uploadId = btn.getAttribute("data-upload-target");
       var fileInput = uploadId && document.getElementById(uploadId);
       var file = fileInput && fileInput.files && fileInput.files[0];
 
-      var subject = "Order: " + pack;
-      var lines = [
-        "Hi — I'd like to order:",
-        "",
-        "Pack: " + pack,
-        "Engraving text: " + (engraving || "(none provided)"),
-        ""
-      ];
-      if (file) {
-        lines.push("** I have artwork to engrave: \"" + file.name +
-                   "\" — please remember to attach it to this email before sending. **");
-        lines.push("");
-      }
-      lines.push("My name:");
-      lines.push("Shipping address:");
-      lines.push("Anything else:");
+      var data = new FormData();
+      data.append("_subject", "New order: " + pack);
+      data.append("order_pack", pack);
+      data.append("engraving_text", engraving || "(none provided)");
+      if (file) data.append("artwork", file);
 
-      var href = "mailto:" + ORDER_EMAIL +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(lines.join("\n"));
+      btn.disabled = true;
+      var busyLabel = btn.textContent;
+      btn.setAttribute("data-label", busyLabel);
+      btn.textContent = "Sending…";
 
-      if (file) {
-        alert("Your email will open now. Please ATTACH your artwork file (" +
-              file.name + ") to it before sending — email links can't attach it automatically.");
-      }
-      window.location.href = href;
+      fetch(FORMSPREE_URL, { method: "POST", body: data, headers: { Accept: "application/json" } })
+        .then(function (r) {
+          if (r.ok) {
+            if (engraveEl) engraveEl.value = "";
+            if (fileInput) { fileInput.value = ""; }
+            // clear any uploader preview for this pack
+            var up = fileInput && fileInput.closest("[data-uploader]");
+            var list = up && up.querySelector(".uploader-list");
+            if (list) list.innerHTML = "";
+            flashButton(btn, "✓ Order sent — we'll email you");
+          } else {
+            flashButton(btn, "Couldn't send — try the quote form", true);
+          }
+        })
+        .catch(function () {
+          flashButton(btn, "Network error — try again", true);
+        });
     });
   });
 
   /* =========================================================
-     QUOTE FORM — opens a pre-filled email (mailto)
+     QUOTE FORM — posts to Formspree (silent, AJAX)
      ---------------------------------------------------------
-     No backend. On submit we gather the fields and open the
-     customer's email app addressed to ORDER_EMAIL. If they
-     attached artwork, we remind them to attach it to the email
-     (email links can't carry the file automatically).
+     Gathers the fields (including any uploaded artwork) and
+     POSTs them to Formspree. The customer sees a thank-you;
+     Formspree emails you the request. No email app opens.
      ========================================================= */
 
   var form = document.getElementById("quoteForm");
@@ -109,39 +120,37 @@
         return;
       }
 
-      var fileInput = document.getElementById("q-art-file");
-      var file = fileInput && fileInput.files && fileInput.files[0];
+      var submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      setStatus("Sending…", null);
 
-      var lines = [
-        "Custom / bulk quote request",
-        "",
-        "Name: " + name,
-        "Email: " + email,
-        "Quantity needed: " + (fieldVal("q-qty") || "(not specified)"),
-        "Event / deadline: " + (fieldVal("q-date") || "(none)"),
-        "",
-        "Engraving details / notes:",
-        fieldVal("q-notes") || "(none provided)",
-        "",
-        "Artwork link: " + (fieldVal("q-art") || "(none)")
-      ];
-      if (file) {
-        lines.push("");
-        lines.push("** Artwork file to engrave: \"" + file.name +
-                   "\" — please remember to attach it to this email before sending. **");
-      }
+      // FormData from the form captures name, email, quantity, date,
+      // notes, artwork_link, and the uploaded artwork file (name="artwork").
+      var data = new FormData(form);
+      data.append("_subject", "Custom / bulk quote request — " + name);
 
-      var href = "mailto:" + ORDER_EMAIL +
-        "?subject=" + encodeURIComponent("Custom / bulk quote request — " + name) +
-        "&body=" + encodeURIComponent(lines.join("\n"));
-
-      if (file) {
-        setStatus("Opening your email… please attach your artwork file (" +
-                  file.name + ") before sending.", "ok");
-      } else {
-        setStatus("Opening your email app to send your request…", "ok");
-      }
-      window.location.href = href;
+      fetch(FORMSPREE_URL, { method: "POST", body: data, headers: { Accept: "application/json" } })
+        .then(function (response) {
+          if (response.ok) {
+            form.reset();
+            var list = form.querySelector(".uploader-list");
+            if (list) list.innerHTML = "";
+            setStatus("Thanks! Your request was sent — we'll be in touch soon.", "ok");
+          } else {
+            return response.json().then(function (json) {
+              var msg = json && json.errors
+                ? json.errors.map(function (er) { return er.message; }).join(", ")
+                : "Something went wrong. Please try again.";
+              setStatus(msg, "err");
+            });
+          }
+        })
+        .catch(function () {
+          setStatus("Network error — please check your connection and try again.", "err");
+        })
+        .finally(function () {
+          if (submitBtn) submitBtn.disabled = false;
+        });
     });
   }
 

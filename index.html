@@ -107,7 +107,7 @@
     <div class="container reveal">
       <h2 class="section-title">Order Standard Openers</h2>
       <p class="section-sub">
-        Pick a pack, add your engraving text, and send us your order by email.
+        Pick a pack, add your engraving text, and place your order.
         We'll confirm the details and payment, then get it engraved.
         Same design on every opener in a pack.
       </p>
@@ -151,7 +151,7 @@
             data-engrave-target="engrave-single"
             data-upload-target="art-single"
             data-pack="Single Opener">
-            Order by Email
+            Place Order
           </button>
         </article>
 
@@ -190,7 +190,7 @@
             data-engrave-target="engrave-5"
             data-upload-target="art-5"
             data-pack="5-Pack">
-            Order by Email
+            Place Order
           </button>
         </article>
 
@@ -228,17 +228,17 @@
             data-engrave-target="engrave-10"
             data-upload-target="art-10"
             data-pack="10-Pack">
-            Order by Email
+            Place Order
           </button>
         </article>
 
       </div>
 
       <p class="shop-note">
-        Clicking <strong>Order by Email</strong> opens your email app with the
-        order pre-filled — just review and send. Adding a logo or artwork?
-        <strong>Attach the file to that email</strong> before sending.
-        Need more than 10 or complex artwork?
+        Click <strong>Place Order</strong> and we'll get your details —
+        we'll reply by email to confirm and arrange payment. Adding a logo or
+        artwork? Use the <strong>+ Add logo / artwork</strong> box above the
+        button. Need more than 10 or complex artwork?
         <a href="#bulk">Request a bulk quote →</a>
       </p>
     </div>
@@ -270,7 +270,9 @@
       -->
       <form
         class="quote-form"
-        id="quoteForm">
+        id="quoteForm"
+        method="POST"
+        enctype="multipart/form-data">
 
         <div class="form-row">
           <label for="q-name">Name</label>
