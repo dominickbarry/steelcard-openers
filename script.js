@@ -30,18 +30,13 @@
      payment is taken here — you reply to arrange payment.
      ========================================================= */
 
-  function flashButton(btn, msg, isError) {
-    var orig = btn.getAttribute("data-label") || btn.textContent;
-    if (!btn.getAttribute("data-label")) btn.setAttribute("data-label", orig);
-    btn.textContent = msg;
-    btn.classList.toggle("btn-ok", !isError);
-    if (isError) btn.classList.add("btn-err");
-    setTimeout(function () {
-      btn.textContent = btn.getAttribute("data-label");
-      btn.classList.remove("btn-ok", "btn-err");
-      btn.disabled = false;
-    }, isError ? 4000 : 4000);
+  function setOrderStatus(el, msg, type) {
+    if (!el) return;
+    el.textContent = msg;
+    el.className = "order-status" + (type ? " " + type : "");
   }
+
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   var buyButtons = document.querySelectorAll(".btn-buy");
 
@@ -52,37 +47,67 @@
       var engraveEl = engraveId && document.getElementById(engraveId);
       var engraving = engraveEl ? engraveEl.value.trim() : "";
 
+      var emailId = btn.getAttribute("data-email-target");
+      var emailEl = emailId && document.getElementById(emailId);
+      var email = emailEl ? emailEl.value.trim() : "";
+
+      var statusId = btn.getAttribute("data-status-target");
+      var statusEl = statusId && document.getElementById(statusId);
+
       var uploadId = btn.getAttribute("data-upload-target");
       var fileInput = uploadId && document.getElementById(uploadId);
       var file = fileInput && fileInput.files && fileInput.files[0];
 
+      // Require a valid email so we can confirm the order to the customer.
+      if (!email || !EMAIL_RE.test(email)) {
+        setOrderStatus(statusEl, "Please enter your email so we can confirm your order.", "err");
+        if (emailEl) emailEl.focus();
+        return;
+      }
+
       var data = new FormData();
       data.append("_subject", "New order: " + pack);
+      // "email" + "_replyto" let Formspree send the customer a confirmation
+      // (turn on the autoresponse in your Formspree form settings).
+      data.append("email", email);
+      data.append("_replyto", email);
       data.append("order_pack", pack);
       data.append("engraving_text", engraving || "(none provided)");
       if (file) data.append("artwork", file);
 
       btn.disabled = true;
-      var busyLabel = btn.textContent;
+      var busyLabel = btn.getAttribute("data-label") || btn.textContent;
       btn.setAttribute("data-label", busyLabel);
       btn.textContent = "Sending…";
+      setOrderStatus(statusEl, "Placing your order…", null);
 
       fetch(FORMSPREE_URL, { method: "POST", body: data, headers: { Accept: "application/json" } })
         .then(function (r) {
+          btn.disabled = false;
+          btn.textContent = btn.getAttribute("data-label");
           if (r.ok) {
             if (engraveEl) engraveEl.value = "";
-            if (fileInput) { fileInput.value = ""; }
-            // clear any uploader preview for this pack
+            if (emailEl) emailEl.value = "";
+            if (fileInput) fileInput.value = "";
             var up = fileInput && fileInput.closest("[data-uploader]");
             var list = up && up.querySelector(".uploader-list");
             if (list) list.innerHTML = "";
-            flashButton(btn, "✓ Order sent — we'll email you");
+            setOrderStatus(statusEl,
+              "✓ Order placed! A confirmation is on its way to " + email +
+              ". We'll follow up to arrange payment.", "ok");
           } else {
-            flashButton(btn, "Couldn't send — try the quote form", true);
+            return r.json().then(function (json) {
+              var msg = json && json.errors
+                ? json.errors.map(function (e) { return e.message; }).join(", ")
+                : "Something went wrong — please try again or use the quote form.";
+              setOrderStatus(statusEl, msg, "err");
+            });
           }
         })
         .catch(function () {
-          flashButton(btn, "Network error — try again", true);
+          btn.disabled = false;
+          btn.textContent = btn.getAttribute("data-label");
+          setOrderStatus(statusEl, "Network error — please try again.", "err");
         });
     });
   });

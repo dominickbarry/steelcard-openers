@@ -123,36 +123,35 @@
             <li>One line of text or monogram</li>
             <li>Great as a try-it gift</li>
           </ul>
+          <label class="engrave-label" for="email-single">Your email (for confirmation)</label>
+          <input type="email" id="email-single" class="engrave-field" inputmode="email"
+            placeholder="you@example.com" />
+
           <label class="engrave-label" for="engrave-single">Engraving text / notes</label>
           <textarea id="engrave-single" class="engrave-field" rows="2"
             placeholder="e.g. 'J &amp; M · 06.14.26' or your monogram"></textarea>
 
-          <!-- Optional artwork upload for this pack (sent to you, then checkout). -->
+          <!-- Optional artwork upload for this pack (sent with your order). -->
           <div class="uploader uploader-compact" data-uploader data-input="art-single">
             <input type="file" id="art-single" class="uploader-input"
               accept="image/*,.pdf,.svg,.ai,.eps" />
             <div class="uploader-drop" tabindex="0" role="button" aria-label="Upload artwork for this order">
               <span class="uploader-link">+ Add logo / artwork</span>
-              <span class="uploader-hint-sm">optional · attach to your email</span>
+              <span class="uploader-hint-sm">optional · sent with your order</span>
             </div>
             <ul class="uploader-list" aria-live="polite"></ul>
           </div>
 
-          <!--
-            ======= STRIPE PAYMENT LINK (SINGLE) =======
-            1. In your Stripe Dashboard, create a Payment Link for this product.
-            2. To collect the engraving text through Stripe, turn ON
-               "Custom fields" and add a text field labeled "Engraving text".
-            3. Paste your Payment Link URL into data-stripe-url below.
-          -->
           <button
             class="btn btn-primary btn-buy"
-            data-stripe-url="https://buy.stripe.com/REPLACE_WITH_YOUR_SINGLE_LINK"
             data-engrave-target="engrave-single"
+            data-email-target="email-single"
             data-upload-target="art-single"
+            data-status-target="status-single"
             data-pack="Single Opener">
             Place Order
           </button>
+          <p class="order-status" id="status-single" role="status" aria-live="polite"></p>
         </article>
 
         <!-- ---------- 5-PACK ---------- -->
@@ -165,6 +164,10 @@
             <li>Same design on all 5</li>
             <li>$12 each — save 20%</li>
           </ul>
+          <label class="engrave-label" for="email-5">Your email (for confirmation)</label>
+          <input type="email" id="email-5" class="engrave-field" inputmode="email"
+            placeholder="you@example.com" />
+
           <label class="engrave-label" for="engrave-5">Engraving text / notes</label>
           <textarea id="engrave-5" class="engrave-field" rows="2"
             placeholder="Text to engrave on all 5 openers"></textarea>
@@ -174,24 +177,21 @@
               accept="image/*,.pdf,.svg,.ai,.eps" />
             <div class="uploader-drop" tabindex="0" role="button" aria-label="Upload artwork for this order">
               <span class="uploader-link">+ Add logo / artwork</span>
-              <span class="uploader-hint-sm">optional · attach to your email</span>
+              <span class="uploader-hint-sm">optional · sent with your order</span>
             </div>
             <ul class="uploader-list" aria-live="polite"></ul>
           </div>
 
-          <!--
-            ======= STRIPE PAYMENT LINK (5-PACK) =======
-            Same steps: create a Payment Link, enable a custom "Engraving text"
-            field, then paste the URL into data-stripe-url.
-          -->
           <button
             class="btn btn-primary btn-buy"
-            data-stripe-url="https://buy.stripe.com/REPLACE_WITH_YOUR_5PACK_LINK"
             data-engrave-target="engrave-5"
+            data-email-target="email-5"
             data-upload-target="art-5"
+            data-status-target="status-5"
             data-pack="5-Pack">
             Place Order
           </button>
+          <p class="order-status" id="status-5" role="status" aria-live="polite"></p>
         </article>
 
         <!-- ---------- 10-PACK ---------- -->
@@ -203,6 +203,10 @@
             <li>Same design on all 10</li>
             <li>$10 each — save 33%</li>
           </ul>
+          <label class="engrave-label" for="email-10">Your email (for confirmation)</label>
+          <input type="email" id="email-10" class="engrave-field" inputmode="email"
+            placeholder="you@example.com" />
+
           <label class="engrave-label" for="engrave-10">Engraving text / notes</label>
           <textarea id="engrave-10" class="engrave-field" rows="2"
             placeholder="Text to engrave on all 10 openers"></textarea>
@@ -212,24 +216,21 @@
               accept="image/*,.pdf,.svg,.ai,.eps" />
             <div class="uploader-drop" tabindex="0" role="button" aria-label="Upload artwork for this order">
               <span class="uploader-link">+ Add logo / artwork</span>
-              <span class="uploader-hint-sm">optional · attach to your email</span>
+              <span class="uploader-hint-sm">optional · sent with your order</span>
             </div>
             <ul class="uploader-list" aria-live="polite"></ul>
           </div>
 
-          <!--
-            ======= STRIPE PAYMENT LINK (10-PACK) =======
-            Same steps: create a Payment Link, enable a custom "Engraving text"
-            field, then paste the URL into data-stripe-url.
-          -->
           <button
             class="btn btn-primary btn-buy"
-            data-stripe-url="https://buy.stripe.com/REPLACE_WITH_YOUR_10PACK_LINK"
             data-engrave-target="engrave-10"
+            data-email-target="email-10"
             data-upload-target="art-10"
+            data-status-target="status-10"
             data-pack="10-Pack">
             Place Order
           </button>
+          <p class="order-status" id="status-10" role="status" aria-live="polite"></p>
         </article>
 
       </div>

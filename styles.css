@@ -292,6 +292,11 @@ h1, h2, h3 { line-height: 1.15; letter-spacing: -0.03em; font-weight: 600; }
 .form-status.ok { color: #1a7f52; }
 .form-status.err { color: #c0392b; }
 
+/* Per-pack order confirmation line */
+.order-status { margin-top: 12px; font-size: 0.86rem; line-height: 1.4; min-height: 1em; }
+.order-status.ok { color: #1a7f52; }
+.order-status.err { color: #c0392b; }
+
 /* ---------- FAQ & specs ---------- */
 .faq { padding: 100px 0; background: var(--bg-raised); border-top: 1px solid var(--line); }
 .specs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 48px 0 52px; }
