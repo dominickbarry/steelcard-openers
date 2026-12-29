@@ -51,6 +51,10 @@
       var emailEl = emailId && document.getElementById(emailId);
       var email = emailEl ? emailEl.value.trim() : "";
 
+      var phoneId = btn.getAttribute("data-phone-target");
+      var phoneEl = phoneId && document.getElementById(phoneId);
+      var phone = phoneEl ? phoneEl.value.trim() : "";
+
       var statusId = btn.getAttribute("data-status-target");
       var statusEl = statusId && document.getElementById(statusId);
 
@@ -71,6 +75,7 @@
       // (turn on the autoresponse in your Formspree form settings).
       data.append("email", email);
       data.append("_replyto", email);
+      data.append("phone", phone || "(not provided)");
       data.append("order_pack", pack);
       data.append("engraving_text", engraving || "(none provided)");
       if (file) data.append("artwork", file);
@@ -88,6 +93,7 @@
           if (r.ok) {
             if (engraveEl) engraveEl.value = "";
             if (emailEl) emailEl.value = "";
+            if (phoneEl) phoneEl.value = "";
             if (fileInput) fileInput.value = "";
             var up = fileInput && fileInput.closest("[data-uploader]");
             var list = up && up.querySelector(".uploader-list");
